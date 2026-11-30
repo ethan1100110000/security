@@ -48,12 +48,12 @@ git pull --ff-only
 
 - Last completed: **2026-11-27 — Day161 / FINAL W07 5/5 완료, W07 주간 게이트 통과**. [최종 Day161 write-up](../Day161-220/Day161/day161_writeup.md).
 - Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276 (124개 일일 과제).
-- Plan position: **다음 Day162 / FINAL W08 1/5 미시작**. Day161 2026-11-27 종료.
+- Plan position: **Day162 / FINAL W08 1/5 교사 실습 준비 완료, 학생 첫 관찰 대기(2026-11-30)**. Day161 2026-11-27 종료.
 - Main: 학생이 교사 제공 stripped PIE x86-64 ELF를 독립 분석. `session`과 `trace[0]`로 프로세스별 PIE 주소를 재계산하고 `saved RIP` 제어 → RDI·RSI·RDX 세 인자와 RSP 게이트를 만족하는 ROP를 직접 구성, `PROOF_OK: gated control-flow verified`로 성공 표식 확인. 성공 조건 `RDX=0x68d` vs 실패 실험 `0x68e`를 분리해서 코드 보존.
 - Repro: 학생 원본 [20회 실행 로그](../Day161-220/Day161/day161_trials_raw.txt)에서 Trial 1~20 모두 `PROOF_OK` 출력, 서로 다른 PID 20개 및 PIE 주소·session 변화 확인. 20/20 = 100% 성공 표식, 16건은 exit code 0 기록, 4건은 pwntools `Stopped process`만 표시되어 종료값 불명. 교사 후처리 [CSV](../Day161-220/Day161/day161_trials.csv)에서 미기록값을 추정하지 않음.
 - CS/review: Day156 D+7 ABI/스택 인자 위치 최초 답 오답 후 새 조건 `[rsp+0x48]`/`[rsp+0x50]` 재검증 정답. call 직전 RSP%16=0, RBX 피호출자 보존 의미 설명 확인. **교정 후 통과**이며 최초 무힌트 전 항목 통과가 아님.
 - Git evidence: 학생 원본 Day161 커밋 `ad9880bf675b6fa654ca2a6f019a70d873d4f158`; 학생 성공/실패 스크립트 분리 커밋 `11319b225ed8e679b9e5ddcb5d3b36e67ff2bdea`. 최종 성공 `exploit.py` blob `ff4783ba528942c3493e47d216342e827d3e74d5`. 학생 초기 terminal `day161_session.log`는 중간 종료로 최초 정적 분석만 담음. 최종 검증 보고서는 교사 커밋 `aefd1bb904063bbc150932909dc3192a965729a8`에서 업데이트. 실패 코드 실행 결과는 학생 채팅 보고지만 실패 원본 콘솔 로그·exit code 미확보라는 한계를 그대로 표기함.
-- Next task: **Day162 / FINAL W08 1/5** — 일일 과제·W08 요구사항·장기복습 만기항목을 최종 엑셀에서 먼저 확인하고 신규 실습 시작. Day161을 기계적으로 재시험하지 않음.
+- Next task: **Day162 / FINAL W08 1/5 Format String** — [평가 안내](../Day161-220/Day162/README.md), [stripped 바이너리 복원](../Day161-220/Day162/unpack.sh), [기록](../Day161-220/Day162/record.sh)은 준비·Git 반영됨. 학생은 git pull 후 초기 file/checksec/readelf와 두 정상 입력 결과·첫 원인 가설을 제출. 메인과 별도로 CS variadic ABI, Day040~050/147~152 복습, Day161 W07 D+2(11/29 만기, 늦은 첫 시행)를 수행. 해설 및 성공 입력은 사전 공개하지 않음.
 - Teacher rule: 질문·힌트·사용자 원본 로그·교사 작성 자료의 출처를 분리하고 완료한 내용을 의미 없이 반복하지 않는다.
 
 ---
@@ -1187,3 +1187,8 @@ git pull --ff-only
 - CS·D+7: 호출 전 정렬 및 RBX 보존 개념 정답, 7·8번째 정수 인자 스택 위치는 초기 오류 후 교정·새 조건 무힌트 정답. 막힌 pwntools 함수 사용법 등 교사 도움받은 요소를 독립 분석 성과와 구분.
 - 원본 증거 제출: 학생 `ad9880bf675b6fa654ca2a6f019a70d873d4f158`, 코드 수정 `11319b225ed8e679b9e5ddcb5d3b36e67ff2bdea`. 초기 terminal session은 조기 종료되었으므로 전 과정을 담은 기록이라고 주장하지 않는다. [최종 Write-up](../Day161-220/Day161/day161_writeup.md) 및 후처리 CSV/출처 표시를 교사가 추가했다.
 - **Day161 완료 / FINAL W07 5/5 주간 게이트 통과. Last completed Day161. 다음 Day162 / FINAL W08 1/5.**
+
+### 2026-11-30 — Day162 / FINAL W08 1/5 실습 환경 준비 (학생 첫 실행 전)
+- 최종 XLSX `01_일일124` Day162 원문: 'Format String의 읽기/쓰기 구분·인자 위치·ABI 제약을 허가된 문제에서 추론; 재현 가능한 원인 분석'. CS `printf variadic ABI와 메모리 안전성`. Day040~050 및 Day147~152 Git 이전 기록 회상. W08 결과물 두 바이너리 독립 분석·재현.
+- 교사가 소스 미공개 x86-64 stripped PIE ELF `Day161-220/Day162/day162_variadic.elf.xz.b64`와 SHA-256 검증 `unpack.sh`, append 기록 `record.sh`, 무해설 `README.md`를 준비하고 GitHub main에 커밋. 바이너리 SHA-256 `9b4165500081485bdb78039d4b0cbdb183bfcff8e80210079d7567f7d1403bb1`. 교사의 자체 로컬 컴파일/테스트는 **학생 실습 증거가 아님**.
+- W07 Day161 11/27 완료의 D+2는 11/29 만기였으나 시행 전이므로 11/30에 지연 시행 예정. 학생의 Day162 분석·CS·복습·Git 증거가 올라오기 전까지 **Last completed Day161 유지**, Day162 진행 시작으로만 기록.
