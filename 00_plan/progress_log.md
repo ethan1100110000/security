@@ -1192,3 +1192,12 @@ git pull --ff-only
 - 최종 XLSX `01_일일124` Day162 원문: 'Format String의 읽기/쓰기 구분·인자 위치·ABI 제약을 허가된 문제에서 추론; 재현 가능한 원인 분석'. CS `printf variadic ABI와 메모리 안전성`. Day040~050 및 Day147~152 Git 이전 기록 회상. W08 결과물 두 바이너리 독립 분석·재현.
 - 교사가 소스 미공개 x86-64 stripped PIE ELF `Day161-220/Day162/day162_variadic.elf.xz.b64`와 SHA-256 검증 `unpack.sh`, append 기록 `record.sh`, 무해설 `README.md`를 준비하고 GitHub main에 커밋. 바이너리 SHA-256 `9b4165500081485bdb78039d4b0cbdb183bfcff8e80210079d7567f7d1403bb1`. 교사의 자체 로컬 컴파일/테스트는 **학생 실습 증거가 아님**.
 - W07 Day161 11/27 완료의 D+2는 11/29 만기였으나 시행 전이므로 11/30에 지연 시행 예정. 학생의 Day162 분석·CS·복습·Git 증거가 올라오기 전까지 **Last completed Day161 유지**, Day162 진행 시작으로만 기록.
+
+
+### 2026-12-01 — Day162 / FINAL W08 1/5 메인·CS·복습 평가, Git 원본 제출 대기
+- 학생이 stripped PIE 교육용 `day162_variadic.elf`의 Ghidra `printf(param_1, ...)` 및 가변 인자 레지스터·스택 배치를 분석. `%10$p`와 `%12$p`로 입력 버퍼에 남은 QWORD를 참조하는 동작을 로컬에서 관찰. 이 동작은 표준 C에서는 미정의 동작이며 관찰된 해당 바이너리·ABI에 한정.
+- 학생이 구성한 observe→commit 두 단계: `%3$37573c%4$hn|%1$p`로 하위 2바이트 기록 및 PIE 주소 누출, 동일 프로세스에서 포맷 문자열 뒤 버퍼+0x10에 `p64(PIE+0x4016)` 배치 후 `%12$hn`으로 나머지 2바이트 기록. **학생 제출 콘솔 원문**에서 pid 296 `PROOF_OK: variadic gate and boundary verified`, exit code 0 확인. 교사 힌트(인자 슬롯 계산·출력 폭·패딩·pwntools 수정)가 있었으므로 완전 무힌트 독립 구현으로 과장하지 않음.
+- 학생이 `%12$hn`만 `%12$hhn`으로 바꾼 실험을 먼저 실패로 예측했고, pid 308 `PROOF_FAIL: state not committed`, exit code 2를 채팅 원문으로 제출. 해당 실행의 메모리 바이트별 GDB raw dump는 미확보.
+- CS: 사용자 입력 자체가 format인 `printf(buf,...)`와 정적 format `printf("%s",buf)`의 차이, 실제 `%n` 쓰기 대상 학습. `printf("%s%n",buf,&value)`에서 최종 4의 세부 계산은 교사가 보정. 완전 무힌트 답안으로 표기하지 않음.
+- 복습: Day043/050 변형 ROP 정렬 답 `RSP%16=8` 정답(산술 설명은 학생 미제출); Day147~152 길이 검사의 OOB read 및 음수의 `size_t` 변환 위험 정답. **Day161 D+2 지연복습**(11/29 만기, 12/01 시행)에서 PIE base `0x555555557000` 및 서로 다른 프로세스 간 ASLR 값 재사용 불가를 설명해 통과.
+- 교사 작성 [Day162 분석 보고서](../Day161-220/Day162/day162_writeup.md) Git 커밋 `efb29519bff06ace97ba9f381eb7c7b854f44127`. **학생의 원본 최종 스크립트·day162_session.log·학생 Git 커밋은 확인되지 않았고, 실제 학습 시간은 미측정**. 계획표 엄격 조건에 따라 Day162 **Git 증거 마감 대기 / 전체 완료 보류**. Last completed Day161 유지.
