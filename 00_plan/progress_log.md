@@ -1201,3 +1201,10 @@ git pull --ff-only
 - CS: 사용자 입력 자체가 format인 `printf(buf,...)`와 정적 format `printf("%s",buf)`의 차이, 실제 `%n` 쓰기 대상 학습. `printf("%s%n",buf,&value)`에서 최종 4의 세부 계산은 교사가 보정. 완전 무힌트 답안으로 표기하지 않음.
 - 복습: Day043/050 변형 ROP 정렬 답 `RSP%16=8` 정답(산술 설명은 학생 미제출); Day147~152 길이 검사의 OOB read 및 음수의 `size_t` 변환 위험 정답. **Day161 D+2 지연복습**(11/29 만기, 12/01 시행)에서 PIE base `0x555555557000` 및 서로 다른 프로세스 간 ASLR 값 재사용 불가를 설명해 통과.
 - 교사 작성 [Day162 분석 보고서](../Day161-220/Day162/day162_writeup.md) Git 커밋 `efb29519bff06ace97ba9f381eb7c7b854f44127`. **학생의 원본 최종 스크립트·day162_session.log·학생 Git 커밋은 확인되지 않았고, 실제 학습 시간은 미측정**. 계획표 엄격 조건에 따라 Day162 **Git 증거 마감 대기 / 전체 완료 보류**. Last completed Day161 유지.
+
+
+### 2026-12-01 — Day162 / FINAL W08 1/5 최종 완료 (학생 Git 원본 코드 확인, 원시 터미널 로그 예외)
+- 학생 원격 커밋 `93b7c526669166e47c240ddafae25b22acbcdbb7`에서 실제 성공 pwntools `Day161-220/Day162/payload.py` (blob `d5d0dd94d06ebb3740cbe116a412625622471b9b`) 확인. 첫 입력은 `%3$37573c%4$hn|%1$p`, 둘째는 `%3$55099c%12$hn`과 버퍼+16 오프셋에 `p64(PIE+0x4016)`를 배치한다. 입력 순서와 PIE 계산이 채팅 성공 구동 내용과 일치한다. 학생 원격 커밋 `b1fef7ab5dc3d7961a88c0f27b8ec0f48cc9ad11`에서 별도 `test.py` (blob `ed09d6441a11797c46122e7aad4117a416d29738`) 확인; 이것은 `%12$p` 인자 슬롯 probe로 성공 페이로드와 구분.
+- 사용자 채팅 **원문** 성공: pid 296 `PROOF_OK: variadic gate and boundary verified`, exit 0. **반례**: `%12$hn`→`%12$hhn` 단일 크기 변경 시 pid 308 `PROOF_FAIL: state not committed`, exit 2. GDB 전후 덤프 전문 미확보. CS 가변인자/서식 문자열 분리 학습(교사 교정 포함), Day043/050 정렬 및 Day147~152 입력 검사 복습, 지연된 Day161 D+2 PIE/ASLR 인출 완료.
+- 증거 한계: `day162_session.log`는 원격에 없고 사용 시간도 미측정. 허위 transcript를 만들거나 원격에서 바이너리를 실행했다고 주장하지 않는다. 대신 **채팅에 제출된 성공·실패 당시 원본 콘솔 출력 + 학생 Git 원본 코드 + 교사 기록**을 명시적 대체 증거로 인정. 교사 최종 [Day162 write-up](../Day161-220/Day162/day162_writeup.md) 및 README에 예외와 도움받은 부분을 표시했다.
+- **Day162 완료(채팅 원시 실행 결과 인정 및 세션 로그 미확보 예외). Last completed Day162. 다음 Day163 / FINAL W08 2/5 (미시작).**
