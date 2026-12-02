@@ -1215,3 +1215,12 @@ git pull --ff-only
 - 교사가 [Day163 실습 README](../Day161-220/Day163/README.md) 및 `day163_stack_edges.c`, `build.sh`, `record.sh`를 Git main에 배포. 이 자료는 **소스 공개 원인 비교 실험**이며 W08 두 번째 미지 ELF 독립 평가를 대체하지 않음.
 - 배포 커밋: C 소스 `82231c834531`; 빌드 `f369cf6bac6f`; 로그 기록 `f8bad8994d70`; README `79c00432c42d`. 교사 컨테이너에서 동일 C 소스의 gcc -O0 ASan/native 빌드 가능 및 개별 경계 실행을 선검증했으나, **학생 관찰/실험으로 간주하지 않음**.
 - 학생 사전 예측/실측, CS·복습 및 원본 Git 증거는 아직 없음. **Day163 진행 준비, 미완료. Last completed Day162 유지.**
+
+
+### 2026-12-02 — Day163 / FINAL W08 2/5 완료 (교사 작성 채팅 증거 보고서 · 세션 로그 부재 예외)
+- 학생은 `day163_stack_edges.c`의 3가지 경계 오류를 사전 분석하고 ASan에서 확인. **index** 15B 정상, 16B 조건 통과 후 1B OOB write (`WRITE of size 1` 학생 제출 ASan 원문, PID 168), 17B 프로그램 조건 검사 거부. Native 16B 정상 종료 학생 보고(종료코드 수치 미제출). `mov BYTE PTR [rax],0`의 1B 쓰기 명령도 학생이 objdump에서 찾아 제출(전후 주소 계산 전문 미확보).
+- **term** `strncpy(dst,src,16)`이 16B 이상에서 NUL을 남기지 않음 → `strlen(dst)`의 OOB read 가능성을 학생이 먼저 예측. ASan 15B 정상, 16/17B 오류 학생 요약 보고. 정확한 `READ of size` 원문은 없음.
+- **narrow** 256B 길이 → `uint8_t checked=0`으로 검사 통과하나 실제 `memcpy`는 256B 쓰기 요청. ASan `WRITE of size 256` 학생 원문(PID 190) 확인; 배열 크기 16B, 요청 초과분 240B. 학생은 원본 길이 검사 또는 형변환 전에 `UINT8_MAX` 검증을 제안.
+- CS/Day147~152 연계: `272→(uint8_t)16` 무힌트 정답. one-past-end 포인터는 최초 `buf+16`을 마지막 원소로 오인하고 역참조 허용 여부 오답; 교사 설명 후 `buf[8],p=buf+8,p[-2]==buf[6]` 새로운 조건을 정답. 최초 독립 정답과 교정 후 통과 구분. Day040~050 원시 Git 직접 대조는 별도 수행되지 않음.
+- 원본 세션 기록용 셸이 제대로 작동하지 않았다고 학생이 보고해 학생 원시 `day163_session.log` 미확보, 실제 시간 미측정. 결과를 임의 생성하지 않고 **학생이 채팅에 제시한 ASan 일부 원문·분석·실측 요약**을 교사가 [Day163 보고서](../Day161-220/Day163/day163_writeup.md)에 정리해 커밋 `37ed443968b05844bd235901ba196f031d7336a4`. Native term/narrow 직접 출력 및 각 실험 종료값 미확보도 명시.
+- **판정: Day163 완료(채팅 원시 실측 및 교사 분석 보고서로 대체한 기록 예외). Last completed Day163. 다음 Day164 / FINAL W08 3/5.** W08 미지 ELF 2개 독립 분석 요구는 미달이며 주간 완료 아님.
