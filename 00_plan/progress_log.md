@@ -1208,3 +1208,10 @@ git pull --ff-only
 - 사용자 채팅 **원문** 성공: pid 296 `PROOF_OK: variadic gate and boundary verified`, exit 0. **반례**: `%12$hn`→`%12$hhn` 단일 크기 변경 시 pid 308 `PROOF_FAIL: state not committed`, exit 2. GDB 전후 덤프 전문 미확보. CS 가변인자/서식 문자열 분리 학습(교사 교정 포함), Day043/050 정렬 및 Day147~152 입력 검사 복습, 지연된 Day161 D+2 PIE/ASLR 인출 완료.
 - 증거 한계: `day162_session.log`는 원격에 없고 사용 시간도 미측정. 허위 transcript를 만들거나 원격에서 바이너리를 실행했다고 주장하지 않는다. 대신 **채팅에 제출된 성공·실패 당시 원본 콘솔 출력 + 학생 Git 원본 코드 + 교사 기록**을 명시적 대체 증거로 인정. 교사 최종 [Day162 write-up](../Day161-220/Day162/day162_writeup.md) 및 README에 예외와 도움받은 부분을 표시했다.
 - **Day162 완료(채팅 원시 실행 결과 인정 및 세션 로그 미확보 예외). Last completed Day162. 다음 Day163 / FINAL W08 2/5 (미시작).**
+
+
+### 2026-12-02 — FINAL Day163 / W08 2/5 시작 (학생 최초 예측 전)
+- 단일 최종 XLSX `01_일일124` Day163 행 직접 확인. 핵심: **off-by-one / NUL 종료문자 / 정수형 변환의 스택 경계 영향 3종 비교**, ASan 및 어셈블리 증거; CS: C 정수 승격·포인터 산술·NUL 종결; Day040~050 및 Day147~152 원본 기록 대조/새 반례. 주간 W08 산출물은 서로 다른 바이너리 2개 독립 분석·재현.
+- 교사가 [Day163 실습 README](../Day161-220/Day163/README.md) 및 `day163_stack_edges.c`, `build.sh`, `record.sh`를 Git main에 배포. 이 자료는 **소스 공개 원인 비교 실험**이며 W08 두 번째 미지 ELF 독립 평가를 대체하지 않음.
+- 배포 커밋: C 소스 `82231c834531`; 빌드 `f369cf6bac6f`; 로그 기록 `f8bad8994d70`; README `79c00432c42d`. 교사 컨테이너에서 동일 C 소스의 gcc -O0 ASan/native 빌드 가능 및 개별 경계 실행을 선검증했으나, **학생 관찰/실험으로 간주하지 않음**.
+- 학생 사전 예측/실측, CS·복습 및 원본 Git 증거는 아직 없음. **Day163 진행 준비, 미완료. Last completed Day162 유지.**
