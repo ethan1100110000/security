@@ -44,18 +44,18 @@ git pull --ff-only
 
 ## Current Pointer
 
-> **다음 공부 시작 시 우선 알림 (2026-12-04부터, 수강신청 완료 전까지):** KG아이티뱅크 2026-12-31 개강반 **교양 3학점 수강신청**을 사용자에게 먼저 상기시킨다. 1순위 후보 PC활용Ⅰ. 결제 전 컴퓨터공학 학위의 교양 인정 여부와 기존 과목 중복 확인. 공부를 어떤 채팅에서 시작하든 첫 응답에서 알리고, 사용자가 신청 완료를 확인하면 이 메모를 완료 표시/삭제한다. 이 알림은 학습 Day 완료 조건이 아니다.
+> **다음 공부 시작 시 우선 알림 (수강신청 완료 전까지):** KG아이티뱅크 2026-12-31 개강 예정 **교양 3학점 수강신청 여부 확인**. 해당 과목이 컴퓨터공학 학위의 교양으로 인정되고 기존 수강과목과 중복되지 않는지 기관 기준을 최종 확인한다. 별도 2026-12-09 알림 설정됨. 이 알림은 학습 Day 완료 조건이 아님.
 
 > 2026-11-15 확정 FINAL 엑셀만 현행 계획으로 사용. 학습 완료는 날짜가 아닌 실측과 Git 증거로 판정한다.
 
-- Last completed: **2026-11-27 — Day161 / FINAL W07 5/5 완료, W07 주간 게이트 통과**. [최종 Day161 write-up](../Day161-220/Day161/day161_writeup.md).
+- Last completed: **2026-12-08 — Day164 / FINAL W08 3/5 완료** (원본 세션 로그 미확보/exit 미기록 예외). [Day164 교사 분석 보고서](../Day161-220/Day164/day164_writeup.md).
 - Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276 (124개 일일 과제).
-- Plan position: **Day162 / FINAL W08 1/5 교사 실습 준비 완료, 학생 첫 관찰 대기(2026-11-30)**. Day161 2026-11-27 종료.
-- Main: 학생이 교사 제공 stripped PIE x86-64 ELF를 독립 분석. `session`과 `trace[0]`로 프로세스별 PIE 주소를 재계산하고 `saved RIP` 제어 → RDI·RSI·RDX 세 인자와 RSP 게이트를 만족하는 ROP를 직접 구성, `PROOF_OK: gated control-flow verified`로 성공 표식 확인. 성공 조건 `RDX=0x68d` vs 실패 실험 `0x68e`를 분리해서 코드 보존.
-- Repro: 학생 원본 [20회 실행 로그](../Day161-220/Day161/day161_trials_raw.txt)에서 Trial 1~20 모두 `PROOF_OK` 출력, 서로 다른 PID 20개 및 PIE 주소·session 변화 확인. 20/20 = 100% 성공 표식, 16건은 exit code 0 기록, 4건은 pwntools `Stopped process`만 표시되어 종료값 불명. 교사 후처리 [CSV](../Day161-220/Day161/day161_trials.csv)에서 미기록값을 추정하지 않음.
-- CS/review: Day156 D+7 ABI/스택 인자 위치 최초 답 오답 후 새 조건 `[rsp+0x48]`/`[rsp+0x50]` 재검증 정답. call 직전 RSP%16=0, RBX 피호출자 보존 의미 설명 확인. **교정 후 통과**이며 최초 무힌트 전 항목 통과가 아님.
-- Git evidence: 학생 원본 Day161 커밋 `ad9880bf675b6fa654ca2a6f019a70d873d4f158`; 학생 성공/실패 스크립트 분리 커밋 `11319b225ed8e679b9e5ddcb5d3b36e67ff2bdea`. 최종 성공 `exploit.py` blob `ff4783ba528942c3493e47d216342e827d3e74d5`. 학생 초기 terminal `day161_session.log`는 중간 종료로 최초 정적 분석만 담음. 최종 검증 보고서는 교사 커밋 `aefd1bb904063bbc150932909dc3192a965729a8`에서 업데이트. 실패 코드 실행 결과는 학생 채팅 보고지만 실패 원본 콘솔 로그·exit code 미확보라는 한계를 그대로 표기함.
-- Next task: **Day162 / FINAL W08 1/5 Format String** — [평가 안내](../Day161-220/Day162/README.md), [stripped 바이너리 복원](../Day161-220/Day162/unpack.sh), [기록](../Day161-220/Day162/record.sh)은 준비·Git 반영됨. 학생은 git pull 후 초기 file/checksec/readelf와 두 정상 입력 결과·첫 원인 가설을 제출. 메인과 별도로 CS variadic ABI, Day040~050/147~152 복습, Day161 W07 D+2(11/29 만기, 늦은 첫 시행)를 수행. 해설 및 성공 입력은 사전 공개하지 않음.
+- Plan position: **다음 Day165 / FINAL W08 4/5, 아직 미시작.** W08 2개 미지 ELF(Day162, Day164) 분석·성공 재현 기록 확보, 주간 최종 게이트는 남아 있음.
+- Main: Day164 학생이 stripped PIE ELF의 reset/tag/audit/commit 상태 분기, 24바이트 tag 데이터 NUL 경계 조작, stage 1→2, audit 유출 trace(PIE base + 0x13a0), 64비트 ROL13·XOR ticket 검증을 복원. 학생 성공 코드는 **reset 없이 tag 24B → audit → commit** 순서; 초기화 전체 경로 미확인. [성공 exploit.py](../Day161-220/Day164/exploit.py).
+- Repro: 학생 채팅 원문 pid 123, trace 0x6183e13d83a0, PROOF_OK. ticket^1 한 비트 변조 후 실패는 학생 구술, 실패 원본 출력 미확보. 학생 원격 코드 커밋 d014daffaed1127b3891e0b939a2047987bee279(blob cba1607ec91e387fe64fdd6bf2a6b8cb9868c90b). day164_session.log 없음, 종료코드 미기록. 교사 작성 보고서는 성공 당시 원시 로그가 아님.
+- CS/review: strtoull()의 endptr 최초 혼동 → 교사 교정 → 새 입력에서 *end==0 정답. printf("%s",input)에서 input="%n"은 형식 문자열이 아니라 데이터임을 정답. Day147·Day150 Git 원본은 교사가 대조했으며 학생 직접 재열람은 미확인. 지연된 Day162 D+2 변형 복습을 12/08 시행; Day040~050 원본 직접 대조는 아직 별도 확인 필요.
+- Git evidence: 학생 Day164 소스 d014daffaed1127b3891e0b939a2047987bee279, 교사 보고서 bd28772fc934ddb095f65cb753afd0e8d9ec56db, README 상태 fce8528f5e5c92740460bab154f2eb2179e7c19d.
+- Next task: **Day165 / FINAL W08 4/5** — 시작할 때 최종 XLSX의 Day165 과제 행과 W08 주간 게이트를 다시 읽고, 이미 끝난 Day164 동일 실험을 반복하지 말고 새 조건·독립성 검증으로 진행.
 - Teacher rule: 질문·힌트·사용자 원본 로그·교사 작성 자료의 출처를 분리하고 완료한 내용을 의미 없이 반복하지 않는다.
 
 ---
@@ -1233,3 +1233,13 @@ git pull --ff-only
 - 교사가 새로운 **소스 없는 stripped PIE x86-64 로컬 ELF** `Day161-220/Day164/day164_relay.elf.xz.b64` 배포. ELF SHA-256 `4763ed6e298d93157a847c93953191b5b04e28113ac31bc402e7e2d6d1854813`, 최대 GLIBC_2.34 요구. `unpack.sh`, `record.sh`(명령 실행 단위 I/O 및 종료코드 append), `README.md` 배포. 커밋: 바이너리 `c25041f8a89b3b2ebfe6d577ea42813de3f6dbed`, unpack `ea29afe51722804f733942445372b159062cbe4b`, 기록 도구 `2a9ed4f590ab83205524173e2b974e09d2d1b43e`, 안내 `a3ddab114f5855409d93f69b95bf7fd755cc54e3`.
 - 교사가 자체 환경에서 빌드·입력 길이 분기·서로 다른 프로세스의 주소 변동·성공/실패 분기를 사전 시험했음. **학생 분석/정답의 증거로 취급하지 않고**, 최초 문제 입력, 숨겨진 상태·주소 변환 및 풀이를 학생에게 공개하지 않음.
 - W08 요구 '서로 다른 두 미지 바이너리의 독립 분석' 중 두 번째 대상. 학생 실습·CS·복습·Git 원본 **미제출**. **Day164 진행 준비 / 미완료. Last completed Day163 유지.**
+
+
+### 2026-12-08 — Day164 / FINAL W08 3/5 완료 (학생 Git 확인, 채팅 실행 증거)
+- 12/03 시작된 stripped PIE `day164_relay.elf` 분석을 재개. 학생이 getinput의 fgets(0x78)+개행 제거, reset/tag/audit/commit/quit 명령 인식, 총 9회 요청 제한(성공·실패 모두 소비), tag 24바이트 시 +0x18 NUL로 0x5a47e18c→0x5a47e100, stage 1, audit stage 2 및 PIE runtime trace를 소스 없는 Ghidra 디컴파일로 추적.
+- 학생 GDB에서 PIE base = trace - 0x13a0 검증 보고. 최초 교사는 Ghidra 0x1013a0을 고정상수로 잘못 판단했으나, 실제 trace 0x652b8412d3a0 / tail d3a0 출력과 매핑 확인으로 수정. `memo=0x7ffff7abcdef`는 유효 누출로 간주하지 않음.
+- target: stage==2 → strtoull(endptr 검사) → ticket 비교. Ghidra 반환 타입 오해를 Listing으로 교정; `FUN_00101590` 어셈블리에서 `RDI=(runtime_addr ^ 0x51a9c7249d70e13b)`, ROL13 결과를 `0x3d9e2f406a51bc17`과 XOR하는 식 복원. 매 프로세스 audit trace를 받은 뒤 `rol(trace ^ K1,13,64) ^ K2`를 계산.
+- 학생 [성공 exploit.py](../Day161-220/Day164/exploit.py) 원격 커밋 `d014daffaed1127b3891e0b939a2047987bee279`, blob `cba1607ec91e387fe64fdd6bf2a6b8cb9868c90b` **직접 확인**. 실제 학생 코드는 `reset` 없이 `tag A×24 → audit → commit 0x...` 진행. 학생 출력 원문 pid123, trace 0x6183e13d83a0, `PROOF_OK: ordered protocol and address contract verified`. `ticket^1` 반례 실패 학생 보고(실패 출력·exit 원문 없음).
+- CS: strtoull의 endptr 최초 오답을 교정 후 새 조건에서 정답; `printf("%s",input)`의 서식과 데이터 분리를 정답. 교사가 [Day147](../Day101-160/Day147/day147_writeup.md)·[Day150](../Day101-160/Day150/day150_writeup.md) 이전 원본 자료 대조; 학생의 과거 Git 직접 재열람 미확인, Day040~050 직접 대조 미확보. 지연 Day162 D+2 복습을 12/08 변형 문항으로 시행.
+- 실제 작업 시간 미측정, day164_session.log 원격 없음, 종료코드 전부 미제출, 반복 시험 수치 미확보. 교사가 [Day164 최종 보고서](../Day161-220/Day164/day164_writeup.md) 추가(SHA `bd28772fc934ddb095f65cb753afd0e8d9ec56db`), README 갱신(`fce8528f5e5c92740460bab154f2eb2179e7c19d`). 출처·미확인 항목 명기.
+- **Day164 완료(채팅 원본 성공/학생 코드 + 반례 보고 + 교정 후 CS, 원시 세션 로그·종료코드 예외). Last completed Day164. 다음 Day165 / FINAL W08 4/5 미시작.** W08 전체 주간 게이트는 아직 완료 아님.
