@@ -1243,3 +1243,10 @@ git pull --ff-only
 - CS: strtoull의 endptr 최초 오답을 교정 후 새 조건에서 정답; `printf("%s",input)`의 서식과 데이터 분리를 정답. 교사가 [Day147](../Day101-160/Day147/day147_writeup.md)·[Day150](../Day101-160/Day150/day150_writeup.md) 이전 원본 자료 대조; 학생의 과거 Git 직접 재열람 미확인, Day040~050 직접 대조 미확보. 지연 Day162 D+2 복습을 12/08 변형 문항으로 시행.
 - 실제 작업 시간 미측정, day164_session.log 원격 없음, 종료코드 전부 미제출, 반복 시험 수치 미확보. 교사가 [Day164 최종 보고서](../Day161-220/Day164/day164_writeup.md) 추가(SHA `bd28772fc934ddb095f65cb753afd0e8d9ec56db`), README 갱신(`fce8528f5e5c92740460bab154f2eb2179e7c19d`). 출처·미확인 항목 명기.
 - **Day164 완료(채팅 원본 성공/학생 코드 + 반례 보고 + 교정 후 CS, 원시 세션 로그·종료코드 예외). Last completed Day164. 다음 Day165 / FINAL W08 4/5 미시작.** W08 전체 주간 게이트는 아직 완료 아님.
+
+
+### 2026-12-09 — Day165 / FINAL W08 4/5 새 최적화·PIE 비교 실습 시작 (학생 첫 관찰 전)
+- 최종 업로드 엑셀 `01_일일124` Day165 행 직접 대조: '최적화와 PIE 조합에서 디컴파일러 추정이 틀린 지점 2개를 GDB/objdump로 반증'; CS 컴파일러 최적화와 스택 재배치; Day040~050 및 Day147~152 원본 회상·변형조건; 증빙에는 2종 코드·메모리 근거와 반례, 학생 Git SHA 필요. W08 Day166에서 별도 2문제 블라인드 게이트 진행 예정.
+- Day164의 이미 배운 함수를 다시 따라 읽게 하지 않고, 교사가 새로운 동일 소스 기반 stripped PIE ELF **-O0 / -O2**를 교차 비교할 자료 `Day161-220/Day165/day165_O0.elf.xz.b64` / `day165_O2.elf.xz.b64` 준비. GCC 컴파일 옵션은 최적화 플래그 `-O0 ↔ -O2`만 다르고 양쪽 모두 g0/noinline/프레임포인터 유지/PIE/Canary/Full RELRO 동일. ELF SHA256: O0 `29c75b886cb4e3ca404057793d52ffed7078e6f1c6bd03edd3124556ed706358`, O2 `8f037d3292897a333164eb0d2f997e643c7d38ec1339597f9d400e8411199abc`. 런타임 GLIBC 최대 2.34 요구로 Ubuntu 22.04 호환.
+- `unpack.sh` 및 `record.sh`, 사전 정답을 노출하지 않는 [Day165 README](../Day161-220/Day165/README.md)를 Git에 게시. O0 바이너리 커밋 `692faf828decdbb7754908fccd0e2c42981a7e6c`; O2 `e31f008da26250e191ea04a373070de92d9eeb77`; unpack `33055b9fa92a1b931d8d938f49cddd70d9da8d9d`; log `4297668801e832471ad68fba92b772dd9b0ad8a2`; README `db97ea65a1f5894d2bdf32390c9fef56f4c61596`.
+- **Day165 시작·미완료**: 학생 실행/가설/반례/CS/복습/새 Git SHA 아직 없음. Last completed Day164 유지. 오늘 교양 3학점 수강신청 확인 알림은 별도 자동화에 존재하며 학습완료 조건이 아님.
