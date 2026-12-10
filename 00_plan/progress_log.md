@@ -48,15 +48,12 @@ git pull --ff-only
 
 > 2026-11-15 확정 FINAL 엑셀만 현행 계획으로 사용. 학습 완료는 날짜가 아닌 실측과 Git 증거로 판정한다.
 
-- Last completed: **2026-12-08 — Day164 / FINAL W08 3/5 완료** (원본 세션 로그 미확보/exit 미기록 예외). [Day164 교사 분석 보고서](../Day161-220/Day164/day164_writeup.md).
-- Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276 (124개 일일 과제).
-- Plan position: **다음 Day165 / FINAL W08 4/5, 아직 미시작.** W08 2개 미지 ELF(Day162, Day164) 분석·성공 재현 기록 확보, 주간 최종 게이트는 남아 있음.
-- Main: Day164 학생이 stripped PIE ELF의 reset/tag/audit/commit 상태 분기, 24바이트 tag 데이터 NUL 경계 조작, stage 1→2, audit 유출 trace(PIE base + 0x13a0), 64비트 ROL13·XOR ticket 검증을 복원. 학생 성공 코드는 **reset 없이 tag 24B → audit → commit** 순서; 초기화 전체 경로 미확인. [성공 exploit.py](../Day161-220/Day164/exploit.py).
-- Repro: 학생 채팅 원문 pid 123, trace 0x6183e13d83a0, PROOF_OK. ticket^1 한 비트 변조 후 실패는 학생 구술, 실패 원본 출력 미확보. 학생 원격 코드 커밋 d014daffaed1127b3891e0b939a2047987bee279(blob cba1607ec91e387fe64fdd6bf2a6b8cb9868c90b). day164_session.log 없음, 종료코드 미기록. 교사 작성 보고서는 성공 당시 원시 로그가 아님.
-- CS/review: strtoull()의 endptr 최초 혼동 → 교사 교정 → 새 입력에서 *end==0 정답. printf("%s",input)에서 input="%n"은 형식 문자열이 아니라 데이터임을 정답. Day147·Day150 Git 원본은 교사가 대조했으며 학생 직접 재열람은 미확인. 지연된 Day162 D+2 변형 복습을 12/08 시행; Day040~050 원본 직접 대조는 아직 별도 확인 필요.
-- Git evidence: 학생 Day164 소스 d014daffaed1127b3891e0b939a2047987bee279, 교사 보고서 bd28772fc934ddb095f65cb753afd0e8d9ec56db, README 상태 fce8528f5e5c92740460bab154f2eb2179e7c19d.
-- Next task: **Day165 / FINAL W08 4/5** — 시작할 때 최종 XLSX의 Day165 과제 행과 W08 주간 게이트를 다시 읽고, 이미 끝난 Day164 동일 실험을 반복하지 말고 새 조건·독립성 검증으로 진행.
-- Teacher rule: 질문·힌트·사용자 원본 로그·교사 작성 자료의 출처를 분리하고 완료한 내용을 의미 없이 반복하지 않는다.
+- Last completed: **2026-12-10 — Day165 / FINAL W08 4/5 완료 (증빙 예외)**. [보고서](../Day161-220/Day165/day165_writeup.md).
+- Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276.
+- Plan position: **다음 Day166 / FINAL W08 5/5 미시작.** 주간 게이트 미완료.
+- Main/CS/review: O0/O2 비교, 최적화와 디컴파일러 추정 한계, PIE 및 객체 경계 개념 복습 완료. 교사 Day147/150 원본 대조.
+- Evidence: 교사 보고서 a234642b251aa683e53b440f0af1f28615c61b4d. GDB 오류, 원시 로그·학생 신규 SHA 미확보, 의미상 오류 두 건 미입증 및 Day040~050 원본 대조 미확인. 학습 완료와 엄격한 증빙 충족을 구분한다.
+- Next task: **Day166 / FINAL W08 5/5** — 최종 XLSX 과제 및 주간 게이트 확인 후 진행. Day165 반복은 요구하지 않음.
 
 ---
 
@@ -1250,3 +1247,9 @@ git pull --ff-only
 - Day164의 이미 배운 함수를 다시 따라 읽게 하지 않고, 교사가 새로운 동일 소스 기반 stripped PIE ELF **-O0 / -O2**를 교차 비교할 자료 `Day161-220/Day165/day165_O0.elf.xz.b64` / `day165_O2.elf.xz.b64` 준비. GCC 컴파일 옵션은 최적화 플래그 `-O0 ↔ -O2`만 다르고 양쪽 모두 g0/noinline/프레임포인터 유지/PIE/Canary/Full RELRO 동일. ELF SHA256: O0 `29c75b886cb4e3ca404057793d52ffed7078e6f1c6bd03edd3124556ed706358`, O2 `8f037d3292897a333164eb0d2f997e643c7d38ec1339597f9d400e8411199abc`. 런타임 GLIBC 최대 2.34 요구로 Ubuntu 22.04 호환.
 - `unpack.sh` 및 `record.sh`, 사전 정답을 노출하지 않는 [Day165 README](../Day161-220/Day165/README.md)를 Git에 게시. O0 바이너리 커밋 `692faf828decdbb7754908fccd0e2c42981a7e6c`; O2 `e31f008da26250e191ea04a373070de92d9eeb77`; unpack `33055b9fa92a1b931d8d938f49cddd70d9da8d9d`; log `4297668801e832471ad68fba92b772dd9b0ad8a2`; README `db97ea65a1f5894d2bdf32390c9fef56f4c61596`.
 - **Day165 시작·미완료**: 학생 실행/가설/반례/CS/복습/새 Git SHA 아직 없음. Last completed Day164 유지. 오늘 교양 3학점 수강신청 확인 알림은 별도 자동화에 존재하며 학습완료 조건이 아님.
+
+
+### 2026-12-10 — Day165 / FINAL W08 4/5 완료 (증빙 예외)
+- 12/09~10 맥 환경에서 O0/O2 비교 실습, CS, 개념 복습을 수행. 학생 채팅 관찰 및 콘솔 출력에 근거해 교사 [보고서](../Day161-220/Day165/day165_writeup.md)를 작성하고 커밋 a234642b251aa683e53b440f0af1f28615c61b4d에 저장.
+- GDB 실행 실패, 원시 세션 로그·종료코드·학생 신규 SHA 미확보. 자료형 추정 한계를 의미상 오류 입증으로 과장하지 않음. 교사 Day147/150 원본 대조, Day040~050 및 학생 직접 재열람 미확인.
+- 사용자 요청에 따라 학습 회차 완료 처리, 엄격한 증빙은 부분 충족으로 유지. **Last completed Day165. 다음 Day166 / FINAL W08 5/5.** 주간 게이트 미완료.
