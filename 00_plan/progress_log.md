@@ -50,10 +50,10 @@ git pull --ff-only
 
 - Last completed: **2026-12-10 — Day165 / FINAL W08 4/5 완료 (증빙 예외)**. [보고서](../Day161-220/Day165/day165_writeup.md).
 - Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276.
-- Plan position: **다음 Day166 / FINAL W08 5/5 미시작.** 주간 게이트 미완료.
-- Main/CS/review: O0/O2 비교, 최적화와 디컴파일러 추정 한계, PIE 및 객체 경계 개념 복습 완료. 교사 Day147/150 원본 대조.
-- Evidence: 교사 보고서 a234642b251aa683e53b440f0af1f28615c61b4d. GDB 오류, 원시 로그·학생 신규 SHA 미확보, 의미상 오류 두 건 미입증 및 Day040~050 원본 대조 미확인. 학습 완료와 엄격한 증빙 충족을 구분한다.
-- Next task: **Day166 / FINAL W08 5/5** — 최종 XLSX 과제 및 주간 게이트 확인 후 진행. Day165 반복은 요구하지 않음.
+- Plan position: **Day166 / FINAL W08 5/5 학습 회차 수행 종료, 엄격 완료 및 E02/W08 게이트 보류.**
+- Main/CS/review: A 경계 오류 원인·수정 제안 및 학생 실행 요약, B 서식 검증 부정 사례, CS 1~20과 Day163/164 지연 및 과거 개념 복습 교정 후 수행.
+- Evidence: [Day166 보고서](../Day161-220/Day166/day166_writeup.md). 힌트 사용, 원시 로그·학생 신규 SHA 미확보. B는 두 번째 취약점 실기 성공을 대체하지 않음. 출제 결함과 학생 약점 구분. 정식 E02 점수 미평가.
+- Next task: **Day166 별도 새 조건 독립 재평가 및 실측 증빙 보완.** 완료한 구술·복습 전체 반복 불필요. Day167 정규 진입은 게이트 통과 후.
 
 ---
 
@@ -1258,3 +1258,9 @@ git pull --ff-only
 ### 2026-12-11 — Day166 / FINAL W08 5/5 평가 환경 준비 (학생 첫 실행 전)
 - FINAL 엑셀 Day166 및 W08 주간 게이트 대조. 신규 로컬 교육용 stripped ELF 2개와 unpack/record/SHA256 검증 및 안내를 [Day166](../Day161-220/Day166/README.md)에 배포. 소스와 정답 미공개, 원인 분석 및 통제 재현 평가.
 - 학생의 분석·실측·CS·복습·Git 제출은 아직 없음. **Last completed Day165 유지, Day166 미완료 및 W08 게이트 미평가.**
+
+
+### 2026-12-14 — Day166 / FINAL W08 5/5 학습 회차 종료, 정식 게이트 보류
+- 학생 Git pull/복원/실행 보고. A의 경계 오류 발견 및 수정 제안, 세 경계 조건 실행 결과 일치 보고. B는 제한된 서식 검사 경로에서 취약점 미입증. 교사 출제·안내 결함: 두 취약점 실기라는 안내와 실제 평가 자료 불일치. 두 문제 힌트 사용.
+- CS 번호 1~20 시행(변형 재검증 포함), Day163/164 지연복습 및 Day147~152/040~050 종합 복습 시행. 최초 오답 및 교정 후 통과를 분리. 교사 Day040/043/050 Git 원본 확인, 학생 직접 재열람 미확인.
+- [교사 작성 보고서](../Day161-220/Day166/day166_writeup.md). 학생 원시 세션·종료코드·신규 SHA 및 패치 검증 미확보. FINAL E02/W08 엄격 기준 불충족, 정식 점수 미평가. **Last completed Day165 유지. Day166은 재평가 대기.**
