@@ -48,14 +48,14 @@ git pull --ff-only
 
 > 2026-11-15 확정 FINAL 엑셀만 현행 계획으로 사용. 학습 완료는 날짜가 아닌 실측과 Git 증거로 판정한다.
 
-- Last completed (학습 회차): **2026-12-15 — Day166 / FINAL W08 5/5 마감 (진도 진행 예외)**. [보고서](../Day161-220/Day166/day166_writeup.md).
-- Last strict completed: **Day165** (당시 증빙 예외 기록 유지). Day166의 엄격한 평가 완료와 W08/E02 통과는 별도 미충족.
-- Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276. 과제·정식 통과 기준은 변경하지 않음.
-- Plan position: **다음 Day167 / FINAL W09 1/5 고급 Heap 미시작.** 2026-12-15 사용자 승인에 따라 W08 미통과와 별개로 일일 학습 진도를 진행한다.
-- Main/CS/review: Day166 A 독립 분석·재현, B 힌트 후 재현, 양쪽 실패 반례 및 수정 원칙 제시. CS 1~20과 이전 복습 시행 완료. 동일 과제 전부 반복하지 않음.
-- Evidence: [Day166 보고서](../Day161-220/Day166/day166_writeup.md). 재평가 잠정 15/24 유지. 학생 원본 SHA·B 성공 종료값·패치 실측 등 미확보 기록 유지.
-- Open assessment debt: **W08/E02 미통과.** B 관련 독립적인 새 조건 검증, 원본 증빙 및 부족한 루브릭 항목은 별도 보완 과제. Day166 학습 마감일 기준 D+2(12/17), D+7(12/22), D+21(2027-01-05), D+60(2027-02-13)에 짧은 인출·새 조건 검증을 복습 시간에 배치; 필요한 정식 독립 평가와 증빙은 별도 마감. 날짜는 예정이며 자동 완료 아님.
-- Next task: **Day167 / W09 1/5** — FINAL 엑셀 해당 행 확인 후 시작. W08 보완 때문에 Day167 시작을 차단하지 않는다. 최종 연구 준비 판정 전에 미통과 게이트를 해소해야 한다.
+- Last completed (학습 회차): **2026-12-16 — Day167 / FINAL W09 1/5 마감 (일부 증빙 미충족)**. [보고서](../Day161-220/Day167/day167_writeup.md).
+- Last strict completed: **Day165** (당시 증빙 예외 기록 유지). Day166 엄격 평가 및 Day167 전체 증빙 계약 미충족.
+- Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276. 과제·정식 통과 기준 유지.
+- Plan position: **다음 Day168 / FINAL W09 2/5 미시작.**
+- Main/CS/review: Day167 glibc 2.35 정상 할당·해제 관찰, size class 변경 무힌트 예측 및 GDB 실측 일치. 메타데이터·정렬·Tcache·수명 개념 교정. 교사 upstream 원본 및 Day079~085 write-up 대조.
+- Evidence: [Day167 보고서](../Day161-220/Day167/day167_writeup.md). 학생 콘솔 발췌 확보, 학생 변경 원본·신규 학생 SHA·환경/빌드 전문·정상 checkpoint 3 원문·학생 직접 원본 대조 미확보. 수명 반례 교정 후 답변은 독립 첫 시도 통과 아님. Day168 복습 및 D+2(12/18)에 새 조건 검증, 이후 D+7/21/60 추적.
+- Open assessment debt: **W08/E02 미통과.** Day166 잠정 15/24 및 미확보 증빙 유지. D+2(12/17), D+7(12/22), D+21(2027-01-05), D+60(2027-02-13) 복습 및 별도 정식 평가. 최종 연구 준비 판정 전 해소 필요.
+- Next task: **Day168 / W09 2/5** — FINAL 엑셀 해당 행: fastbin/tcache/unsorted 정상 진입·회수 조건 4개 시퀀스 예측 및 검증, linked list/size class/invariant CS, 과거 Heap 복습. Day167 전체 반복 없이 부족한 증빙·수명 항목만 보완.
 
 ---
 
@@ -1288,3 +1288,8 @@ git pull --ff-only
 ### 2026-12-16 — Day167 / W09 1/5 실습 준비
 - 업로드 FINAL XLSX 01_일일124 Day167/168 및 02_주간25 W09 대조. Day167은 정상 malloc/free 경로·size class·tcache 관찰, CS metadata/alignment, 이전 Day079~085 복습. 오늘 여유 시 Day168 별도 수행 예정(미완료).
 - 교사가 [소스 공개 관찰 실험](../Day161-220/Day167/README.md) 및 heap167.c를 준비. 학생 환경·사전 예측·실측·버전별 소스 대조·Git 증빙 미확인. Last completed Day166(진도 예외) 유지; W08 미통과는 별도 보완.
+
+
+### 2026-12-16 — Day167 학습 회차 마감
+- glibc 2.35 환경에서 학생 정상 malloc/free 관찰, size class 변경 무힌트 예상과 GDB 결과 일치. CS 기초 회복 및 수명 복습 교정. 교사 upstream 2.35 malloc.c와 Day079~085 원본 대조. [보고서](../Day161-220/Day167/day167_writeup.md).
+- 학생 변경 원본·신규 SHA, 정상 checkpoint 3 전문과 일부 환경/원본 대조 미확보. 수명 문제는 교정 후 정답. 엄격 증빙 유보, 학습 회차 마감. 다음 Day168/W09 2/5, W08 미통과 유지.
