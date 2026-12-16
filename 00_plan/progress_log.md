@@ -48,14 +48,14 @@ git pull --ff-only
 
 > 2026-11-15 확정 FINAL 엑셀만 현행 계획으로 사용. 학습 완료는 날짜가 아닌 실측과 Git 증거로 판정한다.
 
-- Last completed (학습 회차): **2026-12-16 — Day167 / FINAL W09 1/5 마감 (일부 증빙 미충족)**. [보고서](../Day161-220/Day167/day167_writeup.md).
-- Last strict completed: **Day165** (당시 증빙 예외 기록 유지). Day166 엄격 평가 및 Day167 전체 증빙 계약 미충족.
+- Last completed (학습 회차): **2026-12-16 — Day168 / FINAL W09 2/5 마감 (일부 증빙 미충족)**. [보고서](../Day161-220/Day168/day168_writeup.md).
+- Last strict completed: **Day165** (당시 증빙 예외 기록 유지). Day166 정식 평가 및 Day167/168 전체 증빙 계약 미충족.
 - Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276. 과제·정식 통과 기준 유지.
-- Plan position: **다음 Day168 / FINAL W09 2/5 미시작.**
-- Main/CS/review: Day167 glibc 2.35 정상 할당·해제 관찰, size class 변경 무힌트 예측 및 GDB 실측 일치. 메타데이터·정렬·Tcache·수명 개념 교정. 교사 upstream 원본 및 Day079~085 write-up 대조.
-- Evidence: [Day167 보고서](../Day161-220/Day167/day167_writeup.md). 학생 콘솔 발췌 확보, 학생 변경 원본·신규 학생 SHA·환경/빌드 전문·정상 checkpoint 3 원문·학생 직접 원본 대조 미확보. 수명 반례 교정 후 답변은 독립 첫 시도 통과 아님. Day168 복습 및 D+2(12/18)에 새 조건 검증, 이후 D+7/21/60 추적.
+- Plan position: **다음 Day169 / FINAL W09 3/5 미시작.**
+- Main/CS/review: 12/16 Day167 allocator 기초 및 조건 변경 무힌트 실측, Day168 네 정상 할당 시퀀스 수행, Unsorted Bin 해제·재할당 원문 확인, 연결 리스트 불변조건 교정, 객체 수명 새 조건 무힌트 3/3.
+- Evidence: [Day167](../Day161-220/Day167/day167_writeup.md), [Day168](../Day161-220/Day168/day168_writeup.md). Day168 실험 1/2/4는 학생 일치 보고, 원시 로그 및 학생 신규 SHA 미확보. Day167 증빙 누락도 유지. 지연복습 D+2(12/18), D+7(12/23), D+21(2027-01-06), D+60(2027-02-14)에 추적.
 - Open assessment debt: **W08/E02 미통과.** Day166 잠정 15/24 및 미확보 증빙 유지. D+2(12/17), D+7(12/22), D+21(2027-01-05), D+60(2027-02-13) 복습 및 별도 정식 평가. 최종 연구 준비 판정 전 해소 필요.
-- Next task: **Day168 / W09 2/5** — FINAL 엑셀 해당 행: fastbin/tcache/unsorted 정상 진입·회수 조건 4개 시퀀스 예측 및 검증, linked list/size class/invariant CS, 과거 Heap 복습. Day167 전체 반복 없이 부족한 증빙·수명 항목만 보완.
+- Next task: **Day169 / W09 3/5** — FINAL 엑셀 해당 행: 메모리 수명·경계 오류의 발생 위치, 수명, 오염 범위 및 실패 종류 비교; 소유권/aliasing/lifetime C 예제, Day079~085 근거 복습. 로컬 통제 실험 및 진단 근거 중심. Day167/168 전체 반복 불필요.
 
 ---
 
@@ -1298,3 +1298,8 @@ git pull --ff-only
 ### 2026-12-16 — Day168 / W09 2/5 실습 준비
 - FINAL XLSX 01_일일124 Day168 행 대조: fastbin/tcache/unsorted 진입·회수 조건 4개 할당 시퀀스 예측→실행→수정, 연결 리스트·크기 분류·불변조건, Day079~085 복습.
 - [정상 allocator 관찰 실험](../Day161-220/Day168/README.md) 준비. 실험 번호별 조건은 교사 선정. 학생 빌드·예측·실측 미확인; Day168 완료 처리하지 않음.
+
+
+### 2026-12-16 — Day168 학습 회차 마감 (당일 두 회차 진행)
+- 네 정상 allocator 시퀀스 수행, 실험 1/2 무힌트 예측, 실험 3/4 일부 힌트 후 이해. 실험 3 GDB 원문 발췌, 나머지는 학생 일치 보고. CS 연결 관계 교정 후 확인, Day167 수명 오답 새 조건 무힌트 3/3.
+- [Day168 보고서](../Day161-220/Day168/day168_writeup.md) 작성. 일부 원본 로그·학생 SHA·환경/빌드 전문·학생 직접 원본 대조 및 추가 독립 실측 미확보. 엄격 증빙 유보. **다음 Day169 / W09 3/5, W08/E02 미통과 유지.**
