@@ -1293,3 +1293,8 @@ git pull --ff-only
 ### 2026-12-16 — Day167 학습 회차 마감
 - glibc 2.35 환경에서 학생 정상 malloc/free 관찰, size class 변경 무힌트 예상과 GDB 결과 일치. CS 기초 회복 및 수명 복습 교정. 교사 upstream 2.35 malloc.c와 Day079~085 원본 대조. [보고서](../Day161-220/Day167/day167_writeup.md).
 - 학생 변경 원본·신규 SHA, 정상 checkpoint 3 전문과 일부 환경/원본 대조 미확보. 수명 문제는 교정 후 정답. 엄격 증빙 유보, 학습 회차 마감. 다음 Day168/W09 2/5, W08 미통과 유지.
+
+
+### 2026-12-16 — Day168 / W09 2/5 실습 준비
+- FINAL XLSX 01_일일124 Day168 행 대조: fastbin/tcache/unsorted 진입·회수 조건 4개 할당 시퀀스 예측→실행→수정, 연결 리스트·크기 분류·불변조건, Day079~085 복습.
+- [정상 allocator 관찰 실험](../Day161-220/Day168/README.md) 준비. 실험 번호별 조건은 교사 선정. 학생 빌드·예측·실측 미확인; Day168 완료 처리하지 않음.
