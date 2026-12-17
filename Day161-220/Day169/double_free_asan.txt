@@ -1,0 +1,21 @@
+=================================================================
+==129==ERROR: AddressSanitizer: attempting double-free on 0x503000000040 in thread T0:
+    #0 0x72054d4b4537 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:127
+    #1 0x59d0fa3fe204 in main /mnt/d/security-roadmap/Day161-220/Day169/double_free.c:13
+    #2 0x72054d029d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x72054d029e3f in __libc_start_main_impl ../csu/libc-start.c:392
+    #4 0x59d0fa3fe0e4 in _start (/mnt/d/security-roadmap/Day161-220/Day169/double_free+0x10e4)
+
+0x503000000040 is located 0 bytes inside of 32-byte region [0x503000000040,0x503000000060)
+freed by thread T0 here:
+    #0 0x72054d4b4537 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:127
+    #1 0x59d0fa3fe1e4 in main /mnt/d/security-roadmap/Day161-220/Day169/double_free.c:9
+    #2 0x72054d029d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+
+previously allocated by thread T0 here:
+    #0 0x72054d4b4887 in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:145
+    #1 0x59d0fa3fe1be in main /mnt/d/security-roadmap/Day161-220/Day169/double_free.c:5
+    #2 0x72054d029d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+
+SUMMARY: AddressSanitizer: double-free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:127 in __interceptor_free
+==129==ABORTING
