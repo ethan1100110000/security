@@ -48,14 +48,15 @@ git pull --ff-only
 
 > 2026-11-15 확정 FINAL 엑셀만 현행 계획으로 사용. 학습 완료는 날짜가 아닌 실측과 Git 증거로 판정한다.
 
-- Last completed (학습 회차): **2026-12-16 — Day168 / FINAL W09 2/5 마감 (일부 증빙 미충족)**. [보고서](../Day161-220/Day168/day168_writeup.md).
-- Last strict completed: **Day165** (당시 증빙 예외 기록 유지). Day166 정식 평가 및 Day167/168 전체 증빙 계약 미충족.
+- Last completed (학습 회차): **2026-12-17 — Day169 / FINAL W09 3/5 마감 (원본 ASan 로그 확보, 엄격 증빙 일부 미충족)**. [보고서](../Day161-220/Day169/day169_writeup.md).
+- Last strict completed: **Day165** (당시 증빙 예외 기록 유지). Day166 정식 평가 및 Day167~169 전체 증빙 계약 미충족.
 - Active plan: [Binary Exploitation FINAL.xlsx](pwn_binary_exploitation_FINAL_research_readiness_2027.xlsx), Day153~276. 과제·정식 통과 기준 유지.
-- Plan position: **다음 Day169 / FINAL W09 3/5 미시작.**
-- Main/CS/review: 12/16 Day167 allocator 기초 및 조건 변경 무힌트 실측, Day168 네 정상 할당 시퀀스 수행, Unsorted Bin 해제·재할당 원문 확인, 연결 리스트 불변조건 교정, 객체 수명 새 조건 무힌트 3/3.
-- Evidence: [Day167](../Day161-220/Day167/day167_writeup.md), [Day168](../Day161-220/Day168/day168_writeup.md). Day168 실험 1/2/4는 학생 일치 보고, 원시 로그 및 학생 신규 SHA 미확보. Day167 증빙 누락도 유지. 지연복습 D+2(12/18), D+7(12/23), D+21(2027-01-06), D+60(2027-02-14)에 추적.
-- Open assessment debt: **W08/E02 미통과.** Day166 잠정 15/24 및 미확보 증빙 유지. D+2(12/17), D+7(12/22), D+21(2027-01-05), D+60(2027-02-13) 복습 및 별도 정식 평가. 최종 연구 준비 판정 전 해소 필요.
-- Next task: **Day169 / W09 3/5** — FINAL 엑셀 해당 행: 메모리 수명·경계 오류의 발생 위치, 수명, 오염 범위 및 실패 종류 비교; 소유권/aliasing/lifetime C 예제, Day079~085 근거 복습. 로컬 통제 실험 및 진단 근거 중심. Day167/168 전체 반복 불필요.
+- Plan position: **다음 Day170 / FINAL W09 4/5 미시작.**
+- Main/CS/review: 12/17 Day169 UAF/Double Free/Heap Overflow ASan 원본 3개, GDB-ASan 오류 주소 일치, 수명/경계/연산 분류, aliasing 및 원본 포인터 변경 교정 후 재검증. Day079~085 개념 회상, Day166 D+2 제한적 개념 복습 통과.
+- Evidence: [Day169](../Day161-220/Day169/day169_writeup.md), 학생 로그 커밋 `71e7dfbab2c4acc1c750402c1989ff5a050dd035`, 교사 보고서 `76653937c28f23fea8fd20d89ea9d6fd2bb50bb1`. 교사 제공 소스, GDB 전문 및 환경/빌드 기록·학생의 과거 원본 직접 대조 일부 누락. [Day167](../Day161-220/Day167/day167_writeup.md)·[Day168](../Day161-220/Day168/day168_writeup.md) 증빙 누락 유지.
+- 지연복습: Day167/168 D+2(12/18), D+7(12/23), D+21(2027-01-06), D+60(2027-02-14). Day169 D+2(12/19), D+7(12/24), D+21(2027-01-07), D+60(2027-02-15).
+- Open assessment debt: **W08/E02 미통과.** Day166 잠정 15/24 및 미확보 증빙 유지. D+2(12/17) 개념 2문항 복습 완료, 별도 정식 재평가/독립 검증은 미완료. D+7(12/22), D+21(2027-01-05), D+60(2027-02-13) 복습 추적. 최종 연구 준비 판정 전 해소 필요.
+- Next task: **Day170 / W09 4/5** — FINAL 엑셀 해당 행: 동일 프로그램의 ASan 및 기본 빌드 주소·동작 차이와 탐지 한계 비교; ASan shadow bytes·false assumptions, Day079~085 복습 및 만기 복습. Day169의 기존 ASan 실측은 활용하되 새 조건의 직접 실험과 근거 확인.
 
 ---
 
@@ -1303,3 +1304,10 @@ git pull --ff-only
 ### 2026-12-16 — Day168 학습 회차 마감 (당일 두 회차 진행)
 - 네 정상 allocator 시퀀스 수행, 실험 1/2 무힌트 예측, 실험 3/4 일부 힌트 후 이해. 실험 3 GDB 원문 발췌, 나머지는 학생 일치 보고. CS 연결 관계 교정 후 확인, Day167 수명 오답 새 조건 무힌트 3/3.
 - [Day168 보고서](../Day161-220/Day168/day168_writeup.md) 작성. 일부 원본 로그·학생 SHA·환경/빌드 전문·학생 직접 원본 대조 및 추가 독립 실측 미확보. 엄격 증빙 유보. **다음 Day169 / W09 3/5, W08/E02 미통과 유지.**
+
+
+### 2026-12-17 — Day169 / FINAL W09 3/5 학습 회차 마감
+- FINAL XLSX Day169 행·W09 계획 확인. 수명/경계 오류 비교 로컬 교육용 C 소스 3종 교사 배포, 학생 사전 예측·직접 실행. ASan UAF(READ 1), Double Free(FREE), heap-buffer-overflow(WRITE 1 시도) 원본 로그 3종을 학생 커밋 `71e7dfbab2c4acc1c750402c1989ff5a050dd035`에서 직접 확인. GDB 주소와 동일 실행의 ASan 보고 주소 일치 원문 발췌 확보.
+- 학생 세 오류의 수명/경계·연산 분류 정답. free(NULL), 접근 시도/실제 쓰기 구분, 원본 포인터 주소와 이중 포인터 타입은 교정 후 재검증. 과거 Day079~085 핵심 개념 회상 및 Safe-Linking 보호 범위 교정. Day166 D+2 개념 2문항 인출 통과, E02 정식 미통과 유지.
+- [Day169 보고서](../Day161-220/Day169/day169_writeup.md) 교사 커밋 `76653937c28f23fea8fd20d89ea9d6fd2bb50bb1`. 원본 실측 로그/학생 SHA 확보로 증빙 개선. 교사 제공 실습 코드, 정확한 환경/빌드 transcript, GDB 전문/실제 오염 전후 덤프, 종료코드 및 학생의 과거 원본 직접 대조·독립 반례 전부는 미확보. 학습 회차 마감, 엄격 증빙 미충족 유지.
+- **다음 Day170 / W09 4/5 미시작. W08/E02 및 W09 정식 게이트 미통과 유지.**
