@@ -1,0 +1,11 @@
+Breakpoint 1 at 0x1191: file ../Day169/heap_overflow.c, line 8.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, main () at ../Day169/heap_overflow.c:8
+8	    a[32] = 'A';
+$1 = 0x5555555592a0
+$2 = 0x5555555592c0
+0x5555555592c0:	0x00
+10	    free(a);
+0x5555555592c0:	0x41
