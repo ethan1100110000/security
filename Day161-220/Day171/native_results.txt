@@ -1,0 +1,9 @@
+mode=0
+catalog: O
+exit=0
+mode=1
+catalog: 
+exit=0
+mode=2
+nothing selected
+exit=0
