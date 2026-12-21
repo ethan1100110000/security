@@ -1,0 +1,14 @@
+
+Program stopped.
+0x00007ffff7fe3290 in _start () from /lib64/ld-linux-x86-64.so.2
+Breakpoint 1 at 0x555555555278
+Breakpoint 2 at 0x555555555030 (3 locations)
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 2, __GI___libc_free (mem=0x5555555592a0) at ./malloc/malloc.c:3352
+3352	./malloc/malloc.c: No such file or directory.
+$1 = 0x5555555592a0
+
+Breakpoint 1, 0x0000555555555278 in ?? ()
+0x7fffffffdf70:	0x0000000000000000	0x0000000000000000
