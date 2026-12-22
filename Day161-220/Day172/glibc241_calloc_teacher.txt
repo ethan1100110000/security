@@ -1,0 +1,8 @@
+Teacher-side glibc 2.41 run; same source variant, separate from student evidence.
+glibc=2.41 mode=0
+request a=24 b=24 c=24
+usable a=24 b=24 c=24
+a=0x55e5f98fb2a0 b=0x55e5f98fb2c0 c=0x55e5f98fb2c0
+reused=B
+gcc (Debian 14.2.0-19) 14.2.0
+x86_64
