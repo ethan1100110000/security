@@ -1,0 +1,8 @@
+    1060:	31 ed                	xor    ebp,ebp
+    106f:	45 31 c0             	xor    r8d,r8d
+    1072:	31 c9                	xor    ecx,ecx
+    10d4:	48 c1 ee 3f          	shr    rsi,0x3f
+    1156:	c1 e8 04             	shr    eax,0x4
+    1159:	33 45 f8             	xor    eax,DWORD PTR [rbp-0x8]
+    116b:	33 45 f8             	xor    eax,DWORD PTR [rbp-0x8]
+    116e:	c1 e0 04             	shl    eax,0x4
