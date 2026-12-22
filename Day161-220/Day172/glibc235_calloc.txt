@@ -1,0 +1,5 @@
+glibc=2.35 mode=0
+request a=24 b=24 c=24
+usable a=24 b=24 c=24
+a=0x61cd2310f2a0 b=0x61cd2310f2c0 c=0x61cd2310f2e0
+reused=OTHER

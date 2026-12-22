@@ -1,0 +1,20 @@
+glibc=2.35 mode=0
+request a=24 b=24 c=24
+usable a=24 b=24 c=24
+a=0x5cd000ad62a0 b=0x5cd000ad62c0 c=0x5cd000ad62c0
+reused=B
+glibc=2.35 mode=1
+request a=24 b=24 c=24
+usable a=24 b=24 c=24
+a=0x63c1ff0b92a0 b=0x63c1ff0b92c0 c=0x63c1ff0b92a0
+reused=A
+glibc=2.35 mode=2
+request a=24 b=25 c=24
+usable a=24 b=40 c=24
+a=0x5a9c41a2d2a0 b=0x5a9c41a2d2c0 c=0x5a9c41a2d2a0
+reused=A
+glibc=2.35 mode=3
+request a=25 b=32 c=32
+usable a=40 b=40 c=40
+a=0x5bad7649c2a0 b=0x5bad7649c2d0 c=0x5bad7649c2a0
+reused=A
