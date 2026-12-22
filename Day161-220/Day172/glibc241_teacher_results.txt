@@ -1,0 +1,23 @@
+Teacher-side comparison run, separate from student evidence.
+glibc=2.41 mode=0
+request a=24 b=24 c=24
+usable a=24 b=24 c=24
+a=0x564278f182a0 b=0x564278f182c0 c=0x564278f182c0
+reused=B
+glibc=2.41 mode=1
+request a=24 b=24 c=24
+usable a=24 b=24 c=24
+a=0x55d67fa962a0 b=0x55d67fa962c0 c=0x55d67fa962a0
+reused=A
+glibc=2.41 mode=2
+request a=24 b=25 c=24
+usable a=24 b=40 c=24
+a=0x5588f7f772a0 b=0x5588f7f772c0 c=0x5588f7f772a0
+reused=A
+glibc=2.41 mode=3
+request a=25 b=32 c=32
+usable a=40 b=40 c=40
+a=0x55bb668c92a0 b=0x55bb668c92d0 c=0x55bb668c92a0
+reused=A
+gcc (Debian 14.2.0-19) 14.2.0
+x86_64
