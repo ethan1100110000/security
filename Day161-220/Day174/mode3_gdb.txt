@@ -1,0 +1,72 @@
+[31m[1mpwndbg: [0m[31m[0m[91mloaded 194 pwndbg commands. Type [35mpwndbg [filter][0m[91m for a list.[0m
+[31m[1mpwndbg: [0m[31m[0m[91mcreated 11 GDB functions (can be used with print/break). Type [35mhelp function[0m[91m to see them.[0m
+Breakpoint 1 at 0x11db: file allocator_states.c, line 9.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Breakpoint 1, checkpoint (mode=0x3, stage=0x0, slots=0x7fffffffdd40) at allocator_states.c:9
+9	    __asm__ volatile("" : : "r"(mode), "r"(stage), "r"(slots) : "memory");
+
+--- mode=3 stage=0 ---
+0x7fffffffdd40:	0x00005555555592a0	0x00005555555597b0
+0x7fffffffdd50:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd60:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd70:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd80:	0x0000000000000000
+[34mtcachebins[0m
+[33mempty[0m
+[34mfastbins[0m
+[33mempty[0m
+[34munsortedbin[0m
+[33mempty[0m
+[34msmallbins[0m
+[33mempty[0m
+[34mlargebins[0m
+[33mempty[0m
+
+Breakpoint 1, checkpoint (mode=0x3, stage=0x1, slots=0x7fffffffdd40) at allocator_states.c:9
+9	    __asm__ volatile("" : : "r"(mode), "r"(stage), "r"(slots) : "memory");
+
+--- mode=3 stage=1 ---
+0x7fffffffdd40:	0x0000000000000000	0x00005555555597b0
+0x7fffffffdd50:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd60:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd70:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd80:	0x0000000000000000
+[34mtcachebins[0m
+[33mempty[0m
+[34mfastbins[0m
+[33mempty[0m
+[34munsortedbin[0m
+[33mall[0m: [34m0x555555559290[0m[0m —▸ [0m[35m0x7ffff7e1ace0 (main_arena+96)[0m[0m ◂— [0m[34m0x555555559290[0m
+[34msmallbins[0m
+[33mempty[0m
+[34mlargebins[0m
+[33mempty[0m
+
+Breakpoint 1, checkpoint (mode=0x3, stage=0x2, slots=0x7fffffffdd40) at allocator_states.c:9
+9	    __asm__ volatile("" : : "r"(mode), "r"(stage), "r"(slots) : "memory");
+
+--- mode=3 stage=2 ---
+0x7fffffffdd40:	0x00005555555592a0	0x00005555555597b0
+0x7fffffffdd50:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd60:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd70:	0x0000000000000000	0x0000000000000000
+0x7fffffffdd80:	0x0000000000000000
+[34mtcachebins[0m
+[33mempty[0m
+[34mfastbins[0m
+[33mempty[0m
+[34munsortedbin[0m
+[33mempty[0m
+[34msmallbins[0m
+[33mempty[0m
+[34mlargebins[0m
+[33mempty[0m
+glibc=2.35 mode=3
+d reused original slot 0
+[Inferior 1 (process 270) exited normally]
+[31mException occurred: Error: No selected thread. (<class 'gdb.error'>)[0m
+[35mFor more info invoke `[0m[33mset exception-verbose on[0m[35m` and rerun the command
+or debug it by yourself with `[0m[33mset exception-debugger on[0m[35m`[0m
+Python Exception <class 'gdb.error'>: No selected thread.
