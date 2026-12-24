@@ -1,0 +1,25 @@
+[31m[1mpwndbg: [0m[31m[0m[91mloaded 194 pwndbg commands. Type [35mpwndbg [filter][0m[91m for a list.[0m
+[31m[1mpwndbg: [0m[31m[0m[91mcreated 11 GDB functions (can be used with print/break). Type [35mhelp function[0m[91m to see them.[0m
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+request offset=48 length=17
+enter writer
+writer: invalid range
+
+Program received signal SIGABRT, Aborted.
+__pthread_kill_implementation (no_tid=0x0, signo=0x6, threadid=0x7ffff7fb1740) at ./nptl/pthread_kill.c:44
+44	./nptl/pthread_kill.c: No such file or directory.
+#0  __pthread_kill_implementation (no_tid=0x0, signo=0x6, threadid=0x7ffff7fb1740) at ./nptl/pthread_kill.c:44
+#1  __pthread_kill_internal (signo=0x6, threadid=0x7ffff7fb1740) at ./nptl/pthread_kill.c:78
+#2  __GI___pthread_kill (threadid=0x7ffff7fb1740, signo=signo@entry=0x6) at ./nptl/pthread_kill.c:89
+#3  0x00007ffff7c42476 in __GI_raise (sig=sig@entry=0x6) at ../sysdeps/posix/raise.c:26
+#4  0x00007ffff7c287f3 in __GI_abort () at ./stdlib/abort.c:79
+#5  0x00005555555553b0 in apply (mode=0x42, n=0x11) at check.c:27
+#6  0x00005555555554f4 in main (argc=0x3, argv=0x7fffffffe098) at check.c:39
+#7  0x00007ffff7c29d90 in __libc_start_call_main (main=main@entry=0x555555555406 <main>, argc=argc@entry=0x3, argv=argv@entry=0x7fffffffe098) at ../sysdeps/nptl/libc_start_call_main.h:58
+#8  0x00007ffff7c29e40 in __libc_start_main_impl (main=0x555555555406 <main>, argc=0x3, argv=0x7fffffffe098, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7fffffffe088) at ../csu/libc-start.c:392
+#9  0x0000555555555185 in _start ()
+[31mException occurred: Error: No selected thread. (<class 'gdb.error'>)[0m
+[35mFor more info invoke `[0m[33mset exception-verbose on[0m[35m` and rerun the command
+or debug it by yourself with `[0m[33mset exception-debugger on[0m[35m`[0m
+Python Exception <class 'gdb.error'>: No selected thread.

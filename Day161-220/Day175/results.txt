@@ -1,0 +1,28 @@
+=== MODE=A LENGTH=16 ===
+request offset=48 length=16
+enter writer
+written=16 last=88
+exit=0
+=== MODE=A LENGTH=17 ===
+request offset=48 length=17
+request rejected
+exit=2
+=== MODE=B LENGTH=16 ===
+request offset=48 length=16
+enter writer
+written=16 last=88
+exit=0
+=== MODE=B LENGTH=17 ===
+request offset=48 length=17
+check: check.c:22: apply: Assertion `fits(OFFSET, n)' failed.
+exit=134
+=== MODE=C LENGTH=16 ===
+request offset=48 length=16
+enter writer
+written=16 last=88
+exit=0
+=== MODE=C LENGTH=17 ===
+request offset=48 length=17
+enter writer
+writer: invalid range
+exit=134

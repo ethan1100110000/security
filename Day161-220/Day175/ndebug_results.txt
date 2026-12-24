@@ -1,0 +1,14 @@
+=== MODE=A LENGTH=17 ===
+request offset=48 length=17
+request rejected
+exit=2
+=== MODE=B LENGTH=17 ===
+request offset=48 length=17
+enter writer
+writer: invalid range
+exit=134
+=== MODE=C LENGTH=17 ===
+request offset=48 length=17
+enter writer
+writer: invalid range
+exit=134
