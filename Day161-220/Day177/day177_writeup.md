@@ -1,5 +1,7 @@
 # Day177 · W11 1/5 | 객체 수명과 상태 관리
 
+**2026-12-30 · Day177 학습 회차 완료 (대체 실습 기준) · 다음 Day178 / W11 2/5**
+
 2026-12-29 기준으로 구조체·포인터 보완, CS 문답, 단일 객체 관리 실습과 과거 기록 대조를 마쳤다. 교사가 제공한 코드로 동작을 확인했다. 계획표의 독립 메인 실습과 무힌트 재검증은 미완료다.
 
 ## 관찰과 해석
@@ -128,4 +130,50 @@ int main(void)
 - 공유 문서의 소유 참조 수는 첫 세 단계를 교정해 1 → 3 → 2 → 2 → 1 → 0으로 설명했다. 참조 반환과 객체 파괴를 구분했고 공유 데이터 수정에 뮤텍스가 필요하다고 답했다.
 - 가상 기록에서 EMPTY와 ACTIVE를 구분하고 수정 실패 뒤 기존 값이 유지됨을 확인했다. 100 허용으로 두 자리 제한 가설을 기각했다. 0~100은 유력한 가설이며 모든 내부 값의 허용은 미확인이다.
 - 생성과 수정의 규칙을 비교하기 위해 생성도 경계값으로 검사하고 매번 EMPTY에서 시작하도록 설계했다. 생성 성공 뒤에만 삭제하면 중복 생성 거부가 값 검사를 가리는 일을 피할 수 있다. 생성 경계값은 실제로 실행하지 않았다.
-- 상태 전이 개념 평가는 보완 통과했다. 계획표의 독립 실습과 무힌트 검증은 별도로 남아 있다.
+- 상태 전이 개념 평가는 보완 통과했다. 가상 사례 문답과 아래 기능 검증으로 이번 회차를 마감했다. 원래 계획의 독립 실습과 무힌트 평가를 통과한 것으로 집계하지 않는다.
+
+
+## 2026-12-30 기능 검증 결과
+
+학습자가 제안한 대로 각 생성 시험을 EMPTY에서 시작했다. 교사가 위 코드 사본으로 별도 Linux 환경에서 기존 9개 검사를 다시 실행하고, −1부터 101까지 정수 103개를 생성과 수정에 각각 적용했다. **추가 206건 모두 통과했다.** 두 함수 모두 0부터 100까지 허용했고 −1과 101을 거부했다. 생성 거부 후에는 EMPTY, 수정 거부 후에는 기존 값 42가 유지됐다. 이 결과의 적용 범위는 위 교육용 코드다.
+
+위 코드를 `lifecycle.c`, 아래 검사를 `checks.c`로 저장해 실행했다. 추가 검사에서는 기존 main만 제외하고 assert를 다시 활성화했다.
+
+```c
+#define NDEBUG
+#include "lifecycle.c"
+#undef NDEBUG
+#include <assert.h>
+
+int main(void)
+{
+    for (int v = -1; v <= 101; ++v) {
+        const bool expected = v >= 0 && v <= 100;
+        assert(!obj);
+        assert(create(v) == expected);
+        if (expected) {
+            assert(obj && obj->value == v);
+            assert(delete_object());
+        }
+        assert(!obj);
+        assert(create(42));
+        assert(update(v) == expected);
+        assert(obj && obj->value == (expected ? v : 42));
+        assert(delete_object() && !obj);
+    }
+    puts("PASS: 103 create + 103 update");
+    return 0;
+}
+```
+
+```bash
+gcc -std=c11 -Wall -Wextra -Werror -O0 lifecycle.c -o lifecycle && ./lifecycle &&
+gcc -std=c11 -Wall -Wextra -Werror -O0 checks.c -o checks && ./checks
+```
+
+```text
+gcc (Debian 14.2.0-19) 14.2.0
+PASS: 9 checks
+PASS: 103 create + 103 update
+exit=0
+```
